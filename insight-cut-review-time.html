@@ -18,52 +18,52 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="index.html"><img src="images/logo.png" width="729" height="136" alt="Standowd home"><span>Stand out of the crowd</span></a>
+  <a class="logo" href="./"><img src="images/logo.png" width="729" height="136" alt="Standowd home"><span>Stand out of the crowd</span></a>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="Main">
-      <a href="what-we-do.html">What we do</a>
-      <a href="industries.html">Industries</a>
-      <a href="how-we-work.html">How we work</a>
-      <a href="who-we-are.html">Who we are</a>
-      <a href="insights.html" aria-current="true">Insights</a>
-      <a class="btn" href="contact.html">Contact us</a>
+      <a href="what-we-do">What we do</a>
+      <a href="industries">Industries</a>
+      <a href="how-we-work">How we work</a>
+      <a href="who-we-are">Who we are</a>
+      <a href="insights" aria-current="true">Insights</a>
+      <a class="btn" href="contact">Contact us</a>
   </nav>
 </div></header>
 <main id="main">
 <article>
-<header class="wrap"><div class="article-head"><a class="crumb" href="insights.html">Insights</a><h1>How an operations team cut complex review time by 74%</h1><p class="lead">Six weeks inside an insurance operations team, including the near miss in week two that changed how we build.</p><p class="meta" style="margin:24px 0 0">Case study · Standowd Studio · Jun 18, 2026 · 2 min read</p></div></header>
+<header class="wrap"><div class="article-head"><a class="crumb" href="insights">Insights</a><h1>How an operations team cut complex review time by 74%</h1><p class="lead">Six weeks inside an insurance operations team, including the near miss in week two that changed how we build.</p><p class="meta" style="margin:24px 0 0">Case study · Standowd Studio · Jun 18, 2026 · 2 min read</p></div></header>
 <figure class="banner"><img src="images/site/review-1600.webp" srcset="images/site/review-800.webp 800w, images/site/review-1600.webp 1600w" sizes="100vw" width="1600" height="1068" alt="Two colleagues marking up a document next to a laptop" fetchpriority="high"><div class="mark" aria-hidden="true"></div></figure>
 <div class="prose"><p>In six weeks, a complex claims review went from an average of 18 minutes per case to under five. The improvement held up under audit. This is how it happened, including the part in week two that nearly ended the engagement.</p><h2>The starting point</h2><p>The client, a mid-sized insurance operations team, reviewed roughly 400 complex claims a day. Each claim meant checking a policy database, a document system and a fraud-signal service. None of the three were connected, so analysts copied data between browser tabs.</p><ul class="stats"><li><b>18 min</b>average time per claim</li><li><b>3</b>disconnected systems</li><li><b>12</b>analysts on the team</li></ul><h2>What we built</h2><p>We built an agent that prepares a structured brief as soon as a claim enters the queue.</p><ul class="ticks"><li>It fills in every field an analyst used to type, with a citation to the source document for each one.</li><li>It scores its own confidence, calibrated on six months of past decisions, to separate a full review from a quick confirmation.</li><li>It sends anything uncertain to a specialist for sign-off.</li></ul><h2>Week two: the near miss</h2><p>Ten days in, the fraud-signal service changed its response format without notice and dropped a field our confidence score relied on. The service still reported success, so nothing failed visibly. The system simply began scoring every claim as high confidence.</p><aside class="note"><h3>Six hours</h3><p>For about six hours, the system approved claims it should have flagged. No alert caught it. An analyst noticed that the specialist queue had gone unusually quiet. We built the missing check within a day, and now include it in every engagement from week one.</p></aside><blockquote class="pull">“The system didn’t fail because the model was wrong. It failed because we trusted a response we hadn’t taught it to distrust.”<cite>Standowd project retrospective</cite></blockquote><h2>The result</h2><p>The system ran for the remaining four weeks without a repeat. By week six the median review took 4.7 minutes.</p><ul class="stats"><li><b>74%</b>less time per claim</li><li><b>14%</b>of claims sent to a specialist, close to the team’s historical rate</li><li><b>0</b>repeat incidents after the fix</li></ul><p>The problem appeared at the one connection we had not yet hardened. Every engagement since has started there.</p>
 <div class="share"><a id="share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">Share on LinkedIn</a><a id="share-email" href="mailto:">Send by email</a><button type="button" id="share-copy">Copy link</button></div>
-<p style="margin-top:28px"><a class="more" href="industries.html#insurance">Our work in insurance</a></p></div>
+<p style="margin-top:28px"><a class="more" href="industries#insurance">Our work in insurance</a></p></div>
 </article>
-<section class="section pale"><div class="wrap"><div class="head"><h2>Keep reading</h2><div><a class="more" href="insights.html">All insights</a></div></div><div class="cards"><a class="card" href="insight-bottleneck-metric.html" data-topic="financial"><div class="pic"><img src="images/site/ledger-1600.webp" srcset="images/site/ledger-800.webp 800w, images/site/ledger-1600.webp 1600w" sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="918" alt="" loading="lazy"></div><p class="meta">Financial services</p><h3>Reconciliation at scale: fixing the multi-ledger bottleneck</h3><p>High transaction volumes break spreadsheet reviews and create audit risk. How agents match records across systems and keep the trail clean.</p></a><a class="card" href="insight-ai-initiatives.html" data-topic="retail"><div class="pic"><img src="images/site/warehouse-1600.webp" srcset="images/site/warehouse-800.webp 800w, images/site/warehouse-1600.webp 1600w" sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="1066" alt="" loading="lazy"></div><p class="meta">Retail and logistics</p><h3>Dynamic inventory: moving from stockout guesswork to autonomous reordering</h3><p>Scattered sales data and unreliable lead times cost revenue every quarter. How agents forecast demand and prepare the purchase order.</p></a><a class="card" href="insight-agent-tools-fail-quietly.html" data-topic="public"><div class="pic"><img src="images/site/public-1600.webp" srcset="images/site/public-800.webp 800w, images/site/public-1600.webp 1600w" sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="900" alt="" loading="lazy"></div><p class="meta">Public sector</p><h3>Case management without the backlog: keeping strict audit trails intact</h3><p>Institutions owe the public a full account of every decision. How agents can verify documents and prepare cases without weakening it.</p></a></div></div></section>
+<section class="section pale"><div class="wrap"><div class="head"><h2>Keep reading</h2><div><a class="more" href="insights">All insights</a></div></div><div class="cards"><a class="card" href="insight-bottleneck-metric" data-topic="financial"><div class="pic"><img src="images/site/ledger-1600.webp" srcset="images/site/ledger-800.webp 800w, images/site/ledger-1600.webp 1600w" sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="918" alt="" loading="lazy"></div><p class="meta">Financial services</p><h3>Reconciliation at scale: fixing the multi-ledger bottleneck</h3><p>High transaction volumes break spreadsheet reviews and create audit risk. How agents match records across systems and keep the trail clean.</p></a><a class="card" href="insight-ai-initiatives" data-topic="retail"><div class="pic"><img src="images/site/warehouse-1600.webp" srcset="images/site/warehouse-800.webp 800w, images/site/warehouse-1600.webp 1600w" sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="1066" alt="" loading="lazy"></div><p class="meta">Retail and logistics</p><h3>Dynamic inventory: moving from stockout guesswork to autonomous reordering</h3><p>Scattered sales data and unreliable lead times cost revenue every quarter. How agents forecast demand and prepare the purchase order.</p></a><a class="card" href="insight-agent-tools-fail-quietly" data-topic="public"><div class="pic"><img src="images/site/public-1600.webp" srcset="images/site/public-800.webp 800w, images/site/public-1600.webp 1600w" sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 33vw" width="1600" height="900" alt="" loading="lazy"></div><p class="meta">Public sector</p><h3>Case management without the backlog: keeping strict audit trails intact</h3><p>Institutions owe the public a full account of every decision. How agents can verify documents and prepare cases without weakening it.</p></a></div></div></section>
 <section class="cta"><div class="wrap">
   <h2>Tell us where the work gets stuck.</h2>
-  <a class="btn invert" href="contact.html">Talk to us</a>
+  <a class="btn invert" href="contact">Talk to us</a>
 </div></section>
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><a class="logo" href="index.html"><img src="images/logo.png" width="729" height="136" alt="Standowd home"><span>Stand out of the crowd</span></a>
+    <div><a class="logo" href="./"><img src="images/logo.png" width="729" height="136" alt="Standowd home"><span>Stand out of the crowd</span></a>
       <p>AI consulting and engineering for industries where the details matter.</p></div>
     <nav aria-label="Company"><h2>Company</h2><ul>
-      <li><a href="what-we-do.html">What we do</a></li>
-      <li><a href="industries.html">Industries</a></li>
-      <li><a href="how-we-work.html">How we work</a></li>
-      <li><a href="who-we-are.html">Who we are</a></li>
-      <li><a href="insights.html">Insights</a></li>
+      <li><a href="what-we-do">What we do</a></li>
+      <li><a href="industries">Industries</a></li>
+      <li><a href="how-we-work">How we work</a></li>
+      <li><a href="who-we-are">Who we are</a></li>
+      <li><a href="insights">Insights</a></li>
     </ul></nav>
     <nav aria-label="Services"><h2>Services</h2><ul>
-      <li><a href="what-we-do.html#strategy">AI strategy and process redesign</a></li>
-      <li><a href="what-we-do.html#agents">Agentic AI and automation</a></li>
-      <li><a href="what-we-do.html#data">Data engineering and science</a></li>
-      <li><a href="what-we-do.html#risk">Risk, compliance and interface design</a></li>
-      <li><a href="what-we-do.html#engineering">Cloud, web and mobile</a></li>
-      <li><a href="what-we-do.html#analysis">Business and risk analysis</a></li>
+      <li><a href="what-we-do#strategy">AI strategy and process redesign</a></li>
+      <li><a href="what-we-do#agents">Agentic AI and automation</a></li>
+      <li><a href="what-we-do#data">Data engineering and science</a></li>
+      <li><a href="what-we-do#risk">Risk, compliance and interface design</a></li>
+      <li><a href="what-we-do#engineering">Cloud, web and mobile</a></li>
+      <li><a href="what-we-do#analysis">Business and risk analysis</a></li>
     </ul></nav>
     <div><h2>Contact</h2><ul>
-      <li><a href="contact.html">Start a conversation</a></li>
+      <li><a href="contact">Start a conversation</a></li>
       <li><a href="mailto:hello@standowd.com">hello@standowd.com</a></li>
       <li><a href="https://www.linkedin.com/company/standowd" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul></div>
