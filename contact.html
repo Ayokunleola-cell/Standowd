@@ -38,14 +38,19 @@
   <ul class="rows"><li><h3>A reply within one business day</h3><p class="soft">From someone who would work on your project.</p></li><li><h3>A short call</h3><p class="soft">We learn how the workflow runs before proposing anything.</p></li><li><h3>A straight answer</h3><p class="soft">Including when AI isn’t the right fit yet.</p></li></ul>
   <p style="margin-top:32px">Prefer to write directly?<br><a class="more" href="mailto:hello@standowd.com">hello@standowd.com</a></p>
   <p><a class="more" href="https://www.linkedin.com/company/standowd" target="_blank" rel="noopener">Standowd on LinkedIn</a></p></div>
-  <form id="contact-form" novalidate>
+  <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="2e984d30-240b-4db2-a0e2-312481a8fc6e">
+    <input type="hidden" name="subject" value="New enquiry from the Standowd website">
+    <input type="hidden" name="from_name" value="Standowd website">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
     <div class=""><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err" hidden>Enter your name.</p></div>
     <div class=""><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err" hidden>Enter a valid email address.</p></div>
     <div class=""><label for="company">Company <span>(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization"></div>
     <div class=""><label for="industry">Industry <span>(optional)</span></label><select id="industry" name="industry"><option value="">Choose one</option><option>Financial services</option><option>Healthcare</option><option>Insurance</option><option>Logistics and supply chain</option><option>Legal</option><option>Retail and e‑commerce</option><option>Manufacturing and agriculture</option><option>Public sector</option><option>Education</option><option>Other</option></select></div>
     <div class="full"><label for="message">Where does work get stuck?</label><textarea id="message" name="message" rows="6" required aria-describedby="message-err"></textarea><p class="err" id="message-err" hidden>Tell us a little about the workflow.</p></div>
-    <div class="full"><button class="btn" type="submit">Write the email</button><p class="soft" style="font-size:15px;margin-top:12px">This opens your email app with the message ready to send.</p></div>
-    <div class="sent full" id="sent" role="status" hidden><p><b>Press send in your email app to reach us.</b></p><p>If nothing opened, copy your message and send it to <a href="mailto:hello@standowd.com">hello@standowd.com</a>.</p><p><button class="btn line" type="button" id="copy-message">Copy message</button></p></div>
+    <div class="full"><button class="btn" type="submit">Send message</button><p class="soft" style="font-size:15px;margin-top:12px">We use your details only to reply to you. Messages are delivered through Web3Forms.</p></div>
+    <div class="sent full" id="sent" role="status" tabindex="-1" hidden><p><b>Message sent. Thank you.</b></p><p>We’ll reply within one business day.</p></div>
+    <div class="sent full" id="not-sent" role="alert" hidden><p><b>Your message wasn’t sent.</b></p><p>Please try again, or copy your message and email it to <a href="mailto:hello@standowd.com">hello@standowd.com</a>.</p><p><button class="btn line" type="button" id="copy-message">Copy message</button></p></div>
   </form>
 </section>
 </main>

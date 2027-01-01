@@ -238,11 +238,12 @@
   streams(document.querySelector('.cta'), ['#ff2d2d', '#ff7a1a', '#ffc21a', '#ff3fa4', '#b45cff', '#39c6ff']);
   streams(document.querySelector('.order'), ['#ff2d2d', '#ff7a1a', '#ffc21a', '#ff3fa4', '#b45cff', '#39c6ff']);
 
-  // Contact form: opens the visitor's email app with the message filled in.
-  // To deliver messages without an email app, post these fields to a form service here instead.
+  // Contact form: sends the message through Web3Forms (the key is in contact.html and is public).
   var form = document.getElementById('contact-form');
   if (!form) return;
-  var EMAIL = 'hello@standowd.com';
+  var button = form.querySelector('button[type="submit"]');
+  var sent = document.getElementById('sent');
+  var notSent = document.getElementById('not-sent');
   var lastMessage = '';
   function check(field) {
     var value = field.value.trim();
@@ -257,14 +258,24 @@
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (button.disabled) return;
+    sent.hidden = notSent.hidden = true;
     var bad = Array.prototype.filter.call(required, function (f) { return !check(f); });
     if (bad.length) { bad[0].focus(); return; }
     var v = function (n) { return form.elements[n].value.trim(); };
     lastMessage = ['Name: ' + v('name'), 'Email: ' + v('email'), 'Company: ' + (v('company') || 'Not given'),
       'Industry: ' + (v('industry') || 'Not given'), '', v('message')].join('\n');
-    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('New enquiry from ' + v('name')) +
-      '&body=' + encodeURIComponent(lastMessage);
-    document.getElementById('sent').hidden = false;
+    var data = new FormData(form);
+    data.set('subject', 'New enquiry from ' + v('name'));
+    var label = button.textContent;
+    button.textContent = 'Sending…';
+    button.disabled = true;
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 20000);
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
+      .then(function () { form.reset(); sent.hidden = false; sent.focus(); }, function () { notSent.hidden = false; })
+      .then(function () { clearTimeout(timer); button.textContent = label; button.disabled = false; });
   });
   document.getElementById('copy-message').addEventListener('click', function () { copy(lastMessage, this); });
 })();
