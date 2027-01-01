@@ -1,0 +1,4 @@
+# Original full-size photos, no longer used by the site (web versions are in images/site)
+/images/*
+!/images/logo.png
+!/images/site/
