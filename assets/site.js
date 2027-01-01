@@ -45,6 +45,36 @@
 
   // Moving backgrounds. Each runs only while on screen, and stays still for visitors who turn animation off.
   var still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Link bar on the services and industries pages: drifts left to right, and stops while someone is using it.
+  var jump = document.querySelector('.jump');
+  function marquee() {
+    var wrap = jump.firstElementChild;
+    var set = document.createElement('div');
+    set.className = 'set';
+    while (wrap.firstChild) set.appendChild(wrap.firstChild);
+    wrap.appendChild(set);
+    for (var i = 0; i < 3; i++) {
+      var twin = set.cloneNode(true);
+      twin.setAttribute('aria-hidden', 'true');
+      twin.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+      wrap.appendChild(twin);
+    }
+    jump.classList.add('moving');
+    jump.style.setProperty('--time', Math.round(set.offsetWidth / 45) + 's');
+    jump.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      jump.classList.add('keys');
+      jump.scrollLeft += e.target.getBoundingClientRect().left - 24;
+    });
+    jump.addEventListener('focusout', function () { jump.classList.remove('keys'); jump.scrollLeft = 0; });
+    var wait;
+    jump.addEventListener('touchstart', function () { clearTimeout(wait); jump.classList.add('held'); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) {
+      jump.addEventListener(n, function () { clearTimeout(wait); wait = setTimeout(function () { jump.classList.remove('held'); }, 2500); });
+    });
+  }
+  if (jump && !still.matches) marquee();
+
   function backdrop(band, measure, draw) {
     if (!band || !window.IntersectionObserver || !window.ResizeObserver) return;
     var canvas = document.createElement('canvas');
