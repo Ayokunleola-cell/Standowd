@@ -244,6 +244,9 @@
   var button = form.querySelector('button[type="submit"]');
   var sent = document.getElementById('sent');
   var notSent = document.getElementById('not-sent');
+  var note = document.getElementById('privacy-note');
+  // The privacy line goes once a message is sent, and returns if another is started.
+  form.addEventListener('input', function () { note.hidden = false; });
   var lastMessage = '';
   function check(field) {
     var value = field.value.trim();
@@ -274,7 +277,7 @@
     var timer = setTimeout(function () { stop.abort(); }, 20000);
     fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
-      .then(function () { form.reset(); sent.hidden = false; sent.focus(); }, function () { notSent.hidden = false; })
+      .then(function () { form.reset(); note.hidden = true; sent.hidden = false; sent.focus(); }, function () { notSent.hidden = false; })
       .then(function () { clearTimeout(timer); button.textContent = label; button.disabled = false; });
   });
   document.getElementById('copy-message').addEventListener('click', function () { copy(lastMessage, this); });
