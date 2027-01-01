@@ -139,9 +139,9 @@ h3{font-size:clamp(20px,1.7vw,24px);line-height:1.25;letter-spacing:-.01em}
 .meta{font-size:15px;color:var(--soft);margin-bottom:8px}
 
 /* detail blocks: services, industries, phases */
-.jump{border-block:1px solid var(--line);background:#fff}
-.jump .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
-.jump a{flex:none;padding-block:16px;text-decoration:none;font-weight:500;font-size:16px}
+.jump{border-block:1px solid var(--line);background:#fff;overflow:hidden}
+.jump .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,48px)}
+.jump a{display:flex;align-items:center;min-height:56px;padding-block:12px;border-top:1px solid var(--line);margin-top:-1px;text-decoration:none;font-weight:500;font-size:16px;line-height:1.35}
 .jump a:hover{color:var(--red-text)}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px);padding-block:clamp(44px,5vw,80px);border-top:1px solid var(--line);align-items:start}
 .detail:first-child{border-top:0}
@@ -238,6 +238,7 @@ footer .wrap{padding-block:64px 32px}
   .nav a[aria-current]{color:var(--red-text);border-color:var(--line)}
   .nav a.btn{margin-top:20px;min-height:52px;font-size:17px}
   .head,.split,.detail,.contact,.case .wrap,.feature{grid-template-columns:minmax(0,1fr)}
+  .jump .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stick{position:static}
   .split>figure{aspect-ratio:16/10}
   .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
