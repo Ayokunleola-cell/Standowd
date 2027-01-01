@@ -1,6 +1,10 @@
 /* Standowd site behaviour: mobile menu, insight filters, contact form, copy link */
 (function () {
   'use strict';
+  // Old addresses ending in .html still open; show the clean address instead.
+  if (/^http/.test(location.protocol) && /\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+  }
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
   function setMenu(open) {
